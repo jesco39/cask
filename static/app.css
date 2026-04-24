@@ -124,6 +124,16 @@ h2 {
   color: var(--text-muted);
 }
 
+.inline-link {
+  color: var(--amber-light);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--amber);
+}
+
+.inline-link:hover {
+  color: var(--amber);
+}
+
 /* ── Links ────────────────────────────── */
 .link-list {
   list-style: none;
