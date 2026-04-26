@@ -19,7 +19,7 @@ The script accepts a URL, hostname, or IP:
 gcloud compute instances list
 ```
 
-Same VM as `guest-stay` (named `guest-stay`, zone `us-central1-a`).
+Same VM as `guest-stay` (named `dunnage`, zone `us-central1-a`).
 
 ### What deploy.sh does
 
