@@ -16,10 +16,11 @@ The script accepts a URL, hostname, or IP:
 ### Finding the VM
 
 ```bash
+gcloud config set project jesco39-com
 gcloud compute instances list
 ```
 
-Same VM as `guest-stay` (named `dunnage`, zone `us-central1-a`).
+Same VM as `guest-stay` (named `dunnage`, zone `us-central1-a`, GCP project `jesco39-com`).
 
 ### What deploy.sh does
 
