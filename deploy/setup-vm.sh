@@ -36,7 +36,7 @@ sudo systemctl enable "$SERVICE"
 
 echo "==> Appending Caddy vhost block..."
 CADDYFILE="/etc/caddy/Caddyfile"
-if ! grep -q "jesco39.com" "$CADDYFILE"; then
+if ! grep -qE '^jesco39\.com[[:space:]]*\{' "$CADDYFILE"; then
     sudo tee -a "$CADDYFILE" << 'CADDY'
 
 jesco39.com {
