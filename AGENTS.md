@@ -1,6 +1,36 @@
 # cask — agent notes
 
-Quick reference for AI assistants. For full architecture, see the top-level `CLAUDE.md`.
+Quick reference for AI assistants.
+
+Personal website for jesco39.com. Serves a static-feeling single page with a bio, interests, and GitHub link. Lives at `https://jesco39.com`, deployed to the `dunnage` GCP VM (same host as `guest-stay`, GCP project `jesco39-com`).
+
+## Running
+
+```bash
+go run .
+```
+
+Listens on `http://localhost:8081`.
+
+## Build
+
+```bash
+go build
+```
+
+## Architecture
+
+| File | Purpose |
+|------|---------|
+| **main.go** | Server entry; embeds templates and static files; starts on port 8081 |
+| **handlers.go** | `handleIndex` — renders `templates/index.html` |
+| **templates/index.html** | Page: hero, about, interests (travel/scotch/tech/hockey/football), GitHub link |
+| **static/app.css** | Dark theme, whisky/amber palette |
+| **static/favicon.svg** | Inline SVG barrel icon |
+| **deploy.sh** | Cross-compile + scp + systemd restart — mirrors `guest-stay/deploy.sh` |
+| **deploy/cask.service** | systemd unit for the VM |
+| **deploy/Caddyfile.snippet** | Caddy apex vhost: `jesco39.com → localhost:8081` |
+| **deploy/setup-vm.sh** | One-time VM prep (user, directory, systemd, Caddy block) |
 
 ## Deploy
 
