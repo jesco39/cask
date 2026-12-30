@@ -67,7 +67,7 @@ jobs:
           cache: false
 
       - name: Build Linux binary
-        run: GOOS=linux GOARCH=amd64 go build -o cask-linux .
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o cask-linux .
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
@@ -91,7 +91,7 @@ jobs:
             --project=jesco39-com \
             --ssh-key-expire-after=5m \
             cask-deploy@dunnage \
-            --command="sudo install -o cask -g cask -m 0755 ~/cask-linux /opt/cask/cask && rm -f ~/cask-linux && sudo systemctl restart cask && sudo systemctl is-active --quiet cask"
+            --command="sudo install -o cask -g cask -m 0755 ~/cask-linux /opt/cask/cask.new && sudo mv -f /opt/cask/cask.new /opt/cask/cask && rm -f ~/cask-linux && sudo systemctl restart cask && sudo systemctl is-active --quiet cask"
 
       - name: Health check
         run: |
